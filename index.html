@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Magic Doesn’t Melt: Follow the Red Nose — a winter story about Santa, clever reindeer, and a changing world." />
+  <title>Magic Doesn’t Melt</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23162c26'/%3E%3Cpath d='M16 5l2.4 8.2L26.5 16l-8.1 2.8L16 27l-2.4-8.2L5.5 16l8.1-2.8z' fill='%23dfbd73'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="book-closed">
+  <!-- Subtle ambient drifting paper motes -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Warm craft-tabletop grain texture overlay -->
+  <div class="table-grain" aria-hidden="true"></div>
+
+  <main class="reading-stage" id="reading-stage">
+    <!-- Subtle top whisper title shown only while book is open -->
+    <header class="stage-whisper" id="stage-whisper" aria-hidden="true">
+      <span class="whisper-title">Magic Doesn’t Melt</span>
+    </header>
+
+    <!-- Book Viewport -->
+    <div class="book-shell" id="book-shell">
+      <!-- Closed Front Cover (State 0) -->
+      <section
+        class="hardcover-panel front-cover is-active"
+        id="front-cover"
+        aria-label="Front Cover: Magic Doesn’t Melt"
+      >
+        <div class="cover-spine-crease" aria-hidden="true"></div>
+        <div class="cover-gold-frame">
+          <div class="cover-art-window">
+            <img
+              id="cover-art-img"
+              src="./images/cover.jpg"
+              alt="Layered paper-cut diorama of Santa's sleigh on curved wooden boat-skis skimming over moonlit Arctic waters pulled by reindeer led by Rudolph under emerald northern lights"
+              class="cover-art-img"
+              draggable="false"
+            />
+            <div class="cover-sky-scrim" aria-hidden="true"></div>
+
+            <div class="cover-typography">
+              <h1 class="sr-only">Magic Doesn’t Melt</h1>
+              <p class="sr-only">Follow the Red Nose</p>
+              <svg
+                class="cover-lockup-svg"
+                viewBox="0 0 420 132"
+                role="img"
+                aria-label="Magic Doesn’t Melt — Follow the Red Nose"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <path id="cov-arc" d="M 18,62 Q 210,24 402,62" />
+                  <linearGradient id="cov-cream" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fffdf7" />
+                    <stop offset="100%" stop-color="#f4e0b5" />
+                  </linearGradient>
+                  <linearGradient id="cov-aurora-body" x1="0" y1="0" x2="1" y2="0.12">
+                    <stop offset="0%" stop-color="#28675a" />
+                    <stop offset="28%" stop-color="#3c8d75" />
+                    <stop offset="52%" stop-color="#53ad8d" />
+                    <stop offset="76%" stop-color="#398770" />
+                    <stop offset="100%" stop-color="#235c50" />
+                  </linearGradient>
+                  <linearGradient id="cov-aurora-glow" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#7fd1ad" stop-opacity="0" />
+                    <stop offset="28%" stop-color="#9fe0b6" stop-opacity="0.32" />
+                    <stop offset="50%" stop-color="#f5e7a6" stop-opacity="0.46" />
+                    <stop offset="72%" stop-color="#9fe0b6" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#7fd1ad" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <g transform="translate(210, 12)">
+                  <path d="M 0,-6.5 L 1.5,-1.5 L 6.5,0 L 1.5,1.5 L 0,6.5 L -1.5,1.5 L -6.5,0 L -1.5,-1.5 Z" fill="#f3d88e" />
+                </g>
+                <g transform="translate(26, 48)">
+                  <path d="M 0,-4.5 L 1.1,-1.1 L 4.5,0 L 1.1,1.1 L 0,4.5 L -1.1,1.1 L -4.5,0 L -1.1,-1.1 Z" fill="#e6c474" />
+                </g>
+                <g transform="translate(394, 48)">
+                  <path d="M 0,-4.5 L 1.1,-1.1 L 4.5,0 L 1.1,1.1 L 0,4.5 L -1.1,1.1 L -4.5,0 L -1.1,-1.1 Z" fill="#e6c474" />
+                </g>
+
+                <g font-family="'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', 'Bitstream Charter', 'FreeSerif', Georgia, serif" font-size="37.5" font-weight="700" letter-spacing="0.8">
+                  <text aria-hidden="true" transform="translate(0, 3.2)" fill="#11243d" opacity="0.48">
+                    <textPath href="#cov-arc" startOffset="50%" text-anchor="middle">Magic Doesn’t Melt</textPath>
+                  </text>
+                  <text aria-hidden="true" transform="translate(0, 1.6)" fill="#c89a47">
+                    <textPath href="#cov-arc" startOffset="50%" text-anchor="middle">Magic Doesn’t Melt</textPath>
+                  </text>
+                  <text fill="url(#cov-cream)">
+                    <textPath href="#cov-arc" startOffset="50%" text-anchor="middle">Magic Doesn’t Melt</textPath>
+                  </text>
+                </g>
+
+                <!-- Slim folded swallowtail aurora ribbon with capitalized subtitle -->
+                <g transform="translate(0, -55)">
+                  <g transform="translate(0, 3.4)" fill="#0d1f35" opacity="0.4">
+                    <path d="M 110,132 L 72,136 L 83,146 L 74,157 L 110,153 Z" />
+                    <path d="M 310,132 L 348,136 L 337,146 L 346,157 L 310,153 Z" />
+                    <path d="M 100,127 Q 210,121 320,127 L 320,151 Q 210,145 100,151 Z" />
+                  </g>
+                  <path d="M 110,132 L 72,136 L 83,146 L 74,157 L 110,153 Z" fill="#1d4f45" stroke="#4c9c85" stroke-width="0.6" />
+                  <path d="M 310,132 L 348,136 L 337,146 L 346,157 L 310,153 Z" fill="#1d4f45" stroke="#4c9c85" stroke-width="0.6" />
+                  <path d="M 100,151 L 110,153 L 110,144 Z" fill="#12362f" />
+                  <path d="M 320,151 L 310,153 L 310,144 Z" fill="#12362f" />
+                  <path d="M 100,127 Q 210,121 320,127 L 320,151 Q 210,145 100,151 Z" fill="url(#cov-aurora-body)" stroke="#95dfc1" stroke-width="0.85" />
+                  <path d="M 102,133 Q 210,127 318,133 L 318,145 Q 210,139 102,145 Z" fill="url(#cov-aurora-glow)" />
+                  <path d="M 108,130 Q 210,124.5 312,130" fill="none" stroke="#f0d589" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.68" />
+                  <path d="M 108,148 Q 210,142.5 312,148" fill="none" stroke="#f0d589" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.68" />
+                  <circle cx="122" cy="138" r="5" fill="#ff7d6b" opacity="0.32" />
+                  <circle cx="122" cy="138" r="3" fill="#d33d32" />
+                  <circle cx="121" cy="137" r="1" fill="#ffd2c8" />
+                  <circle cx="298" cy="138" r="5" fill="#ff7d6b" opacity="0.32" />
+                  <circle cx="298" cy="138" r="3" fill="#d33d32" />
+                  <circle cx="297" cy="137" r="1" fill="#ffd2c8" />
+                  <text
+                    aria-hidden="true"
+                    x="210"
+                    y="141.5"
+                    transform="translate(0, 1.2)"
+                    text-anchor="middle"
+                    fill="#11332a"
+                    opacity="0.68"
+                    font-family="'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', 'Bitstream Charter', 'FreeSerif', Georgia, serif"
+                    font-size="14.6"
+                    font-weight="700"
+                    font-style="italic"
+                    letter-spacing="0.75"
+                  >Follow the Red Nose</text>
+                  <text
+                    x="210"
+                    y="141.5"
+                    text-anchor="middle"
+                    fill="#fffaf0"
+                    font-family="'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', 'Bitstream Charter', 'FreeSerif', Georgia, serif"
+                    font-size="14.6"
+                    font-weight="700"
+                    font-style="italic"
+                    letter-spacing="0.75"
+                  >Follow the Red Nose</text>
+                </g>
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              class="cover-open-btn"
+              id="cover-open-btn"
+              aria-label="Open book to Spread 1"
+            >
+              <span>Open Book</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="cover-corner-curl"
+          id="cover-corner-curl"
+          aria-label="Turn cover to begin reading"
+          title="Open Book"
+        ></button>
+      </section>
+
+      <!-- Open Double-Page Book (States 1..9) -->
+      <section
+        class="open-book"
+        id="open-book"
+        aria-label="Open Storybook Spread"
+        hidden
+      >
+        <div class="hardcover-board" aria-hidden="true"></div>
+
+        <!-- Dynamic page thickness stacks -->
+        <div class="paper-stack paper-stack-left" id="paper-stack-left" aria-hidden="true"></div>
+        <div class="paper-stack paper-stack-right" id="paper-stack-right" aria-hidden="true"></div>
+
+        <div class="book-pages-perspective" id="book-pages-perspective">
+          <!-- Static Left Page (Illustration Diorama) -->
+          <article class="book-page left-page" id="left-page"></article>
+
+          <!-- Static Right Page (Prose + In-World Paper Slip) -->
+          <article class="book-page right-page" id="right-page"></article>
+
+          <!-- Center Spine Shadow Seam -->
+          <div class="spine-gutter" aria-hidden="true"></div>
+
+          <!-- 3D Turning Page Leaf Overlay -->
+          <div class="flip-leaf" id="flip-leaf" aria-hidden="true" hidden>
+            <div class="flip-face flip-front" id="flip-front"></div>
+            <div class="flip-face flip-back" id="flip-back"></div>
+            <div class="flip-shade" id="flip-shade"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closed Back Cover (State 10) -->
+      <section
+        class="hardcover-panel back-cover"
+        id="back-cover"
+        aria-label="Back Cover and Colophon"
+        hidden
+      >
+        <div class="cover-spine-crease" aria-hidden="true"></div>
+        <div class="cover-gold-frame back-cover-frame">
+          <div class="back-cover-inner">
+            <div class="back-emblem" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+                <path d="M40 12L42.2 19.5L49.5 21.5L42.2 23.5L40 31L37.8 23.5L30.5 21.5L37.8 19.5L40 12Z" fill="currentColor" opacity="0.9" />
+                <path d="M40 62V36" stroke="#85b38c" stroke-width="2" stroke-linecap="round" />
+                <path d="M40 52C33 50 29 45 30 38C36 39 40 44 40 52Z" fill="#85b38c" opacity="0.9" />
+                <path d="M40 46C47 44 51 39 50 32C44 33 40 38 40 46Z" fill="#a2cfa8" opacity="0.95" />
+                <path d="M27 62H53" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+              </svg>
+            </div>
+            <p class="back-kicker">Volume Complete</p>
+            <h2 class="back-title">The End (and the Real Story)</h2>
+            <p class="back-colophon">
+              Cut, folded, and bound in North Village (give or take a puddle). Made for small
+              readers who know a sleigh can skim the stars, and tall readers who’ve heard
+              <em>“unprecedented”</em> one too many times.
+            </p>
+            <div class="back-explorers">
+              <strong>For Young Explorers:</strong> Flip back to spot the puzzled pelican,
+              the paper sailboat in Vixen’s antlers, and Leo’s red ribbon! Santa loves a good
+              helper. Switch off a spare light, mind a neighbourhood tree, or help someone stay
+              cool in a heatwave and dry in heavy rain, and you’re right on his team.
+            </div>
+            <div class="back-realworld">
+              <p>
+                <strong>For Grown-Ups &amp; Curious Minds:</strong> Behind this story is a real one.
+                Burning fossil fuels (coal, oil, and gas) adds heat-trapping gases that are reshaping
+                seasons worldwide. Between 1979 and 2021, the Arctic warmed nearly four times faster
+                than the global average. Some northern waters now freeze later in winter, and
+                late-summer Arctic sea ice (measured each September) has shrunk by about 12% per decade
+                compared with 1981–2010. Globally, 2015–2025 were the eleven warmest years since the
+                mid-1800s, bringing hotter heatwaves, heavier downpours, and rising seas across India
+                and beyond.
+              </p>
+              <p class="back-sources">
+                Sources: NASA/NSIDC, WMO, Copernicus, IPCC AR6, Rantanen et al. (2022).
+              </p>
+              <div class="back-resource-links">
+                <span>Learn more: <a href="https://ourworldindata.org/climate-change" target="_blank" rel="noopener noreferrer">Our World in Data</a></span>
+                <span>Explore climate resilience in India: <a href="https://www.seedsindia.org/" target="_blank" rel="noopener noreferrer">SEEDS India</a></span>
+              </div>
+            </div>
+            <div class="back-actions">
+              <button type="button" class="back-btn back-btn-primary" id="back-restart-btn">
+                Read Again from Cover
+              </button>
+              <div class="back-actions-row">
+                <button type="button" class="back-btn" id="back-toc-btn">
+                  Browse Chapters
+                </button>
+                <button type="button" class="back-btn" id="back-share-btn">
+                  Share / Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="cover-corner-curl corner-curl-left"
+          id="back-corner-curl"
+          aria-label="Turn back to final chapter"
+          title="Back to Chapter IX"
+        ></button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Heirloom Bottom Control Bar -->
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Storybook Controls">
+    <div class="bar-group bar-nav">
+      <button type="button" class="bar-btn bar-turn-btn" id="prev-btn" aria-label="Previous chapter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        <span class="btn-label">Prev</span>
+      </button>
+
+      <button
+        type="button"
+        class="bar-progress-trigger"
+        id="progress-toc-btn"
+        aria-label="Open chapter index"
+        title="Browse chapters"
+      >
+        <span class="progress-dots" id="progress-dots" aria-hidden="true"></span>
+        <span class="progress-label" id="progress-label">Cover</span>
+      </button>
+
+      <button type="button" class="bar-btn bar-turn-btn" id="next-btn" aria-label="Next chapter">
+        <span class="btn-label">Next</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <div class="bar-group bar-tools">
+      <button type="button" class="bar-icon-btn" id="toc-btn" aria-label="Contents" title="Table of Contents">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="4" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="13" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="13" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span class="tool-label">Contents</span>
+      </button>
+
+      <button type="button" class="bar-icon-btn is-on" id="sound-btn" aria-label="Toggle sound effects" aria-pressed="true" title="Page & Paper Sounds">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="tool-label">Sound</span>
+      </button>
+
+      <button type="button" class="bar-icon-btn is-on" id="motes-btn" aria-label="Toggle ambient motes" aria-pressed="true" title="Ambient Paper Motes">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3"></path>
+          <path d="M12 18v3"></path>
+          <path d="M3 12h3"></path>
+          <path d="M18 12h3"></path>
+          <path d="m5.6 5.6 2.1 2.1"></path>
+          <path d="m16.3 16.3 2.1 2.1"></path>
+          <path d="m5.6 18.4 2.1-2.1"></path>
+          <path d="m16.3 7.7 2.1-2.1"></path>
+        </svg>
+        <span class="tool-label">Motes</span>
+      </button>
+
+      <button type="button" class="bar-icon-btn" id="fullscreen-btn" aria-label="Toggle fullscreen" aria-pressed="false" title="Fullscreen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+        </svg>
+        <span class="tool-label">Expand</span>
+      </button>
+
+      <button type="button" class="bar-icon-btn bar-share-btn" id="share-btn" aria-label="Share or save storybook" title="Share / Save">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="m7 8 5-5 5 5"></path>
+          <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path>
+        </svg>
+        <span class="tool-label">Share / Save</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Table of Contents Thumbnail Drawer -->
+  <div class="modal-backdrop" id="toc-backdrop" hidden>
+    <div
+      class="toc-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="toc-title"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Illustrated Index</p>
+          <h2 class="modal-title" id="toc-title">Browse the Book</h2>
+        </div>
+        <button type="button" class="modal-close" id="toc-close-btn" aria-label="Close contents">
+          &times;
+        </button>
+      </div>
+      <div class="toc-grid" id="toc-grid"></div>
+    </div>
+  </div>
+
+  <!-- Close-up Desk Inspection Modal for In-World Paper Slips -->
+  <div class="modal-backdrop" id="slip-backdrop" hidden>
+    <div
+      class="slip-inspect-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="slip-inspect-heading"
+    >
+      <button type="button" class="modal-close slip-close-btn" id="slip-close-btn" aria-label="Close note inspection">
+        &times;
+      </button>
+      <div id="slip-inspect-mount"></div>
+      <p class="slip-inspect-hint">Press Esc or click outside to set back on the page</p>
+    </div>
+  </div>
+
+  <!-- Share / Save Keepsake Modal -->
+  <div class="modal-backdrop" id="share-backdrop" hidden>
+    <div
+      class="share-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-title"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Keep &amp; Share</p>
+          <h2 class="modal-title" id="share-title">Share or Save a Copy</h2>
+        </div>
+        <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share dialog">
+          &times;
+        </button>
+      </div>
+
+      <p class="share-guide">
+        This single <code>.html</code> file has every illustration bundled inside and works offline
+        on any phone, tablet, or computer—send it directly, or drag-and-drop it onto Netlify Drop or
+        GitHub Pages for a shareable web link.
+      </p>
+
+      <div class="share-actions">
+        <a
+          class="share-action-card share-action-primary"
+          id="download-standalone-link"
+          href="./magic-doesnt-melt.html?download=1"
+          download="Magic-Doesnt-Melt.html"
+        >
+          <div class="share-action-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+          <div class="share-action-body">
+            <strong>Download Interactive Book (.html)</strong>
+            <span>All 10 plates, 3D page turns &amp; sound in one offline file</span>
+          </div>
+        </a>
+
+        <a
+          class="share-action-card"
+          id="download-pdf-link"
+          href="./magic-doesnt-melt.pdf?download=1"
+          download="Magic-Doesnt-Melt.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="share-action-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M12 18v-6"></path>
+              <path d="m9.5 15.5 2.5 2.5 2.5-2.5"></path>
+            </svg>
+          </div>
+          <div class="share-action-body">
+            <strong>Download Keepsake PDF (.pdf)</strong>
+            <span>11-page illustrated landscape book ready to email or print</span>
+          </div>
+        </a>
+
+        <button type="button" class="share-action-card" id="print-keepsake-btn">
+          <div class="share-action-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <div class="share-action-body">
+            <strong>Print from Browser</strong>
+            <span>Opens your browser’s print dialog</span>
+          </div>
+        </button>
+
+        <button type="button" class="share-action-card" id="copy-link-btn">
+          <div class="share-action-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <div class="share-action-body">
+            <strong id="copy-link-title">Copy Current Page Link</strong>
+            <span id="copy-link-subtitle">Share a direct link to this chapter or open cover</span>
+          </div>
+        </button>
+      </div>
+
+      <p class="share-status" id="share-status" role="status" hidden></p>
+    </div>
+  </div>
+
+  <!-- Hidden Print Edition (Rendered cleanly only inside @media print) -->
+  <section class="print-edition" id="print-edition" aria-hidden="true"></section>
+
+  <!-- Static HTML Plate Bank (ensures native preloading & single-pass asset resolution) -->
+  <div id="plate-bank" hidden aria-hidden="true">
+    <img id="plate-src-1" src="./images/spread_01.jpg" alt="" />
+    <img id="plate-src-2" src="./images/spread_02.jpg" alt="" />
+    <img id="plate-src-3" src="./images/spread_03.jpg" alt="" />
+    <img id="plate-src-4" src="./images/spread_04.jpg" alt="" />
+    <img id="plate-src-5" src="./images/spread_05.jpg" alt="" />
+    <img id="plate-src-6" src="./images/spread_06.jpg" alt="" />
+    <img id="plate-src-7" src="./images/spread_07.jpg" alt="" />
+    <img id="plate-src-8" src="./images/spread_08.jpg" alt="" />
+    <img id="plate-src-9" src="./images/spread_09.jpg" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
